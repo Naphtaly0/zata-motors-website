@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zata Motors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+```
+:root {
+  --bg: #f8f6f2;
+  --surface: #ffffff;
+  --text: #1a1814;
+  --muted: #7a776f;
+  --accent: #b8892a;
+  --accent-light: #f0e6cc;
+  --border: #e4e0d8;
+  --shadow: 0 2px 24px rgba(26,24,20,0.07);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(248,246,242,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 600; letter-spacing: 0.08em;
+  color: var(--text);
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; color: var(--muted);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+/* HERO */
+.hero {
+  padding: 80px 48px 60px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.hero-text h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 300; line-height: 1.0;
+  letter-spacing: -0.01em;
+}
+.hero-text h1 em { color: var(--accent); font-style: italic; }
+.hero-sub {
+  margin-top: 16px;
+  font-size: 0.9rem; color: var(--muted);
+  letter-spacing: 0.04em; font-weight: 300;
+}
+.hero-count {
+  text-align: right;
+  font-family: 'Cormorant Garamond', serif;
+}
+.hero-count .num {
+  font-size: 5rem; font-weight: 300; line-height: 1;
+  color: var(--accent);
+}
+.hero-count .label {
+  font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* FILTER BAR */
+.filter-bar {
+  padding: 20px 48px;
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.filter-label {
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-right: 6px;
+}
+.filter-btn {
+  padding: 6px 18px; border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem; color: var(--muted);
+  transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--text); color: #fff; border-color: var(--text);
+}
+.search-input {
+  margin-left: auto;
+  padding: 7px 18px; border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface); font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; color: var(--text); outline: none;
+  width: 220px; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--muted); }
+
+/* GRID */
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(580px, 1fr));
+  gap: 2px;
+  padding: 2px;
+}
+
+/* CAR CARD */
+.car-card {
+  background: var(--surface);
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 320px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: fadeUp 0.5s ease both;
+}
+.car-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); z-index: 1; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.car-image-wrap {
+  position: relative; overflow: hidden;
+  background: var(--accent-light);
+  min-height: 260px;
+}
+.car-image-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+  display: block;
+}
+.car-card:hover .car-image-wrap img { transform: scale(1.04); }
+.car-badge {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--text); color: #fff;
+  font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 2px;
+}
+.car-badge.new { background: var(--accent); }
+.car-image-placeholder {
+  width: 100%; height: 100%; min-height: 260px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 10px; color: var(--muted);
+}
+.car-image-placeholder svg { opacity: 0.3; }
+.car-image-placeholder span { font-size: 0.75rem; letter-spacing: 0.1em; opacity: 0.6; }
+
+/* SPECS PANEL */
+.car-specs {
+  padding: 28px 28px 24px;
+  display: flex; flex-direction: column;
+  border-left: 1px solid var(--border);
+}
+.car-make {
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500;
+}
+.car-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem; font-weight: 400; line-height: 1.15;
+  margin-top: 4px; color: var(--text);
+}
+.car-price {
+  margin-top: 10px;
+  font-size: 1.15rem; font-weight: 500;
+  color: var(--text);
+}
+.car-price .currency { font-size: 0.8em; color: var(--muted); font-weight: 300; }
+
+.spec-divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+.spec-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.spec-row { display: flex; justify-content: space-between; align-items: baseline; }
+.spec-key {
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted);
+}
+.spec-val {
+  font-size: 0.82rem; font-weight: 500; color: var(--text);
+  text-align: right;
+}
+
+.car-desc {
+  margin-top: 12px;
+  font-size: 0.8rem; color: var(--muted); line-height: 1.6;
+  font-weight: 300;
+}
+
+.car-actions { margin-top: 20px; display: flex; gap: 8px; }
+.btn-primary {
+  flex: 1; padding: 10px 0; border-radius: 2px;
+  background: var(--text); color: #fff; border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--accent); }
+.btn-secondary {
+  padding: 10px 16px; border-radius: 2px;
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem; cursor: pointer; transition: border-color 0.2s;
+}
+.btn-secondary:hover { border-color: var(--text); }
+
+/* ADMIN PANEL */
+.admin-toggle {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--text); color: #fff; border: none;
+  font-size: 1.3rem; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(26,24,20,0.2);
+  transition: background 0.2s; z-index: 200;
+}
+.admin-toggle:hover { background: var(--accent); }
+
+.admin-drawer {
+  position: fixed; right: 0; top: 0; bottom: 0; z-index: 300;
+  width: 440px; background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 40px rgba(26,24,20,0.1);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.admin-drawer.open { transform: translateX(0); }
+
+.drawer-header {
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.drawer-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 400;
+}
+.drawer-close {
+  background: none; border: none; cursor: pointer;
+  font-size: 1.4rem; color: var(--muted);
+  transition: color 0.2s;
+}
+.drawer-close:hover { color: var(--text); }
+
+.drawer-body { flex: 1; overflow-y: auto; padding: 24px 28px; }
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: 0.72rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 6px;
+}
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 2px;
+  background: var(--bg); font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem; color: var(--text); outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: var(--accent);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.spec-inputs { display: flex; flex-direction: column; gap: 10px; }
+.spec-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.spec-input-row input { padding: 8px 12px; font-size: 0.8rem; }
+
+.img-upload-area {
+  border: 2px dashed var(--border); border-radius: 4px;
+  padding: 24px; text-align: center; cursor: pointer;
+  transition: border-color 0.2s; color: var(--muted);
+  font-size: 0.8rem;
+}
+.img-upload-area:hover { border-color: var(--accent); }
+.img-upload-area input[type=file] { display: none; }
+.img-preview { max-width: 100%; max-height: 140px; border-radius: 2px; object-fit: cover; margin-top: 10px; }
+
+.drawer-footer {
+  padding: 20px 28px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 10px;
+}
+
+/* EMPTY STATE */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 80px; text-align: center;
+  color: var(--muted);
+}
+.empty-state h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 300; margin-bottom: 8px;
+}
+
+/* MODAL OVERLAY */
+.overlay {
+  position: fixed; inset: 0; background: rgba(26,24,20,0.4);
+  z-index: 250; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.overlay.show { opacity: 1; pointer-events: all; }
+
+/* ENQUIRY MODAL */
+.enquiry-modal {
+  position: fixed; inset: 0; z-index: 400;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none; opacity: 0; transition: opacity 0.3s;
+}
+.enquiry-modal.show { opacity: 1; pointer-events: all; }
+.enquiry-inner {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; padding: 40px; width: 420px;
+  box-shadow: var(--shadow);
+  transform: translateY(20px); transition: transform 0.3s;
+}
+.enquiry-modal.show .enquiry-inner { transform: translateY(0); }
+.enquiry-inner h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 400; margin-bottom: 20px;
+}
+.enquiry-success {
+  text-align: center; padding: 20px 0;
+  color: var(--accent); font-size: 1.1rem;
+}
+
+/* FOOTER */
+footer {
+  padding: 40px 48px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 2px;
+}
+footer .f-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 600; letter-spacing: 0.08em;
+}
+footer .f-logo span { color: var(--accent); }
+footer p { font-size: 0.75rem; color: var(--muted); }
+
+@media (max-width: 700px) {
+  nav { padding: 0 20px; }
+  .hero { padding: 40px 20px 30px; flex-direction: column; gap: 16px; }
+  .filter-bar { padding: 16px 20px; }
+  .cars-grid { grid-template-columns: 1fr; }
+  .car-card { grid-template-columns: 1fr; }
+  .car-image-wrap { min-height: 200px; }
+  footer { padding: 24px 20px; flex-direction: column; gap: 8px; }
+  .admin-drawer { width: 100%; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <div class="nav-logo">ZATA <span>MOTORS</span></div>
+  <div class="nav-links">
+    <a href="#">Inventory</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Find Your<br><em>Perfect Drive</em></h1>
+    <p class="hero-sub">Curated vehicles. Transparent specs. No pressure.</p>
+  </div>
+  <div class="hero-count">
+    <div class="num" id="carCount">0</div>
+    <div class="label">Vehicles in Stock</div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+
+<div class="filter-bar">
+  <span class="filter-label">Filter</span>
+  <button class="filter-btn active" onclick="filterCars('all', this)">All</button>
+  <button class="filter-btn" onclick="filterCars('Sedan', this)">Sedan</button>
+  <button class="filter-btn" onclick="filterCars('SUV', this)">SUV</button>
+  <button class="filter-btn" onclick="filterCars('Coupe', this)">Coupe</button>
+  <button class="filter-btn" onclick="filterCars('Truck', this)">Truck</button>
+  <button class="filter-btn" onclick="filterCars('Electric', this)">Electric</button>
+  <input class="search-input" type="text" placeholder="Search make or model…" oninput="searchCars(this.value)" />
+</div>
+
+<!-- CARS GRID -->
+
+<div class="cars-grid" id="carsGrid"></div>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="f-logo">ZATA <span>MOTORS</span></div>
+  <p>© 2026 Zata Motors. All rights reserved.</p>
+</footer>
+
+<!-- ADMIN TOGGLE -->
+
+<button class="admin-toggle" onclick="toggleDrawer()" title="Manage Inventory">＋</button>
+
+<!-- OVERLAY -->
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- ADMIN DRAWER -->
+
+<div class="admin-drawer" id="adminDrawer">
+  <div class="drawer-header">
+    <div class="drawer-title" id="drawerTitle">Add a Vehicle</div>
+    <button class="drawer-close" onclick="toggleDrawer()">✕</button>
+  </div>
+  <div class="drawer-body">
+    <input type="hidden" id="editIndex" value="-1"/>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Make</label>
+        <input id="f-make" type="text" placeholder="e.g. Toyota"/>
+      </div>
+      <div class="form-group">
+        <label>Model</label>
+        <input id="f-model" type="text" placeholder="e.g. Camry"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Year</label>
+        <input id="f-year" type="number" placeholder="2024"/>
+      </div>
+      <div class="form-group">
+        <label>Price (USD)</label>
+        <input id="f-price" type="number" placeholder="35000"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Category</label>
+        <select id="f-category">
+          <option value="Sedan">Sedan</option>
+          <option value="SUV">SUV</option>
+          <option value="Coupe">Coupe</option>
+          <option value="Truck">Truck</option>
+          <option value="Electric">Electric</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Badge</label>
+        <select id="f-badge">
+          <option value="">None</option>
+          <option value="new">New</option>
+          <option value="featured">Featured</option>
+          <option value="sale">On Sale</option>
+        </select>
+      </div>
+    </div>
+
+```
+<div class="form-group">
+  <label>Image URL <small style="text-transform:none;letter-spacing:0">(paste a direct image link)</small></label>
+  <input id="f-img" type="url" placeholder="https://…" oninput="previewImg(this.value)"/>
+  <img id="imgPreview" class="img-preview" style="display:none"/>
+</div>
+
+<div class="form-group">
+  <label>Specifications</label>
+  <div class="spec-inputs" id="specInputs">
+    <!-- Spec rows injected by JS -->
+  </div>
+  <button onclick="addSpecRow()" style="margin-top:10px;background:none;border:1px dashed var(--border);width:100%;padding:8px;cursor:pointer;font-size:0.78rem;color:var(--muted);border-radius:2px">+ Add Spec</button>
+</div>
+
+<div class="form-group">
+  <label>Short Description</label>
+  <textarea id="f-desc" placeholder="A brief description of the vehicle…"></textarea>
+</div>
+```
+
+  </div>
+  <div class="drawer-footer">
+    <button class="btn-primary" onclick="saveCar()" style="flex:1">Save Vehicle</button>
+    <button class="btn-secondary" onclick="toggleDrawer()">Cancel</button>
+  </div>
+</div>
+
+<!-- ENQUIRY MODAL -->
+
+<div class="enquiry-modal" id="enquiryModal">
+  <div class="enquiry-inner">
+    <h3 id="enquiryTitle">Enquire About Vehicle</h3>
+    <div id="enquiryContent">
+      <div class="form-group"><label>Your Name</label><input id="eq-name" type="text" placeholder="John Smith"/></div>
+      <div class="form-group"><label>Email</label><input id="eq-email" type="email" placeholder="john@example.com"/></div>
+      <div class="form-group"><label>Message</label><textarea id="eq-msg" placeholder="I'm interested in this vehicle…"></textarea></div>
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button class="btn-primary" onclick="sendEnquiry()">Send Enquiry</button>
+        <button class="btn-secondary" onclick="closeEnquiry()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── DATA ──────────────────────────────────────────────────────────────────
+  let cars = JSON.parse(localStorage.getItem('zataCars') || 'null') || [
+    {
+      make:'BMW', model:'5 Series', year:2024, price:62500, category:'Sedan',
+      badge:'new', img:'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80',
+      specs:[['Engine','3.0L Inline-6'],['Power','335 hp'],['Torque','369 lb-ft'],['0-60','4.6 sec'],['Transmission','8-spd Auto'],['Color','Alpine White']],
+      desc:'The ultimate executive sedan — refined, powerful, and surprisingly nimble through every corner.'
+    },
+    {
+      make:'Mercedes', model:'GLE 450', year:2024, price:74900, category:'SUV',
+      badge:'featured', img:'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=800&q=80',
+      specs:[['Engine','3.0L V6 Turbo'],['Power','362 hp'],['Drive','4MATIC AWD'],['Seats','5'],['Cargo','74.9 cu ft'],['Color','Obsidian Black']],
+      desc:'Luxurious and commanding. The GLE blends plush cabin comfort with confident off-road capability.'
+    },
+    {
+      make:'Porsche', model:'911 Carrera', year:2023, price:115000, category:'Coupe',
+      badge:'', img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
+      specs:[['Engine','3.0L Flat-6'],['Power','379 hp'],['0-60','4.0 sec'],['Top Speed','182 mph'],['Drive','RWD'],['Color','Guards Red']],
+      desc:'An icon reimagined. The 911 delivers heart-pounding performance wrapped in timeless silhouette.'
+    },
+    {
+      make:'Tesla', model:'Model Y', year:2024, price:47990, category:'Electric',
+      badge:'new', img:'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80',
+      specs:[['Range','330 miles'],['0-60','4.8 sec'],['Drive','AWD Dual Motor'],['Seats','5-7'],['Charge','250 kW DC'],['Color','Midnight Silver']],
+      desc:'The world\'s best-selling EV. Practical, tech-forward, and effortlessly efficient.'
+    },
+  ];
+
+  let activeFilter = 'all';
+  let searchQuery = '';
+
+  function save() { localStorage.setItem('zataCars', JSON.stringify(cars)); }
+
+  // ── RENDER ────────────────────────────────────────────────────────────────
+  function renderCars() {
+    const grid = document.getElementById('carsGrid');
+    const filtered = cars.filter(c => {
+      const matchCat = activeFilter === 'all' || c.category === activeFilter;
+      const q = searchQuery.toLowerCase();
+      const matchSearch = !q || c.make.toLowerCase().includes(q) || c.model.toLowerCase().includes(q);
+      return matchCat && matchSearch;
+    });
+
+    document.getElementById('carCount').textContent = cars.length;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="empty-state"><h3>No vehicles found</h3><p>Try adjusting your filters or add a new vehicle.</p></div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map((car, idx) => {
+      const realIdx = cars.indexOf(car);
+      const specsHtml = (car.specs || []).map(([k,v]) =>
+        `<div class="spec-row"><span class="spec-key">${k}</span><span class="spec-val">${v}</span></div>`
+      ).join('');
+
+      const imgHtml = car.img
+        ? `<img src="${car.img}" alt="${car.make} ${car.model}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+           <div class="car-image-placeholder" style="display:none">
+             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="6" width="22" height="13" rx="2"/><path d="M1 10h22M5 6l2-4h10l2 4"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>
+             <span>Image unavailable</span>
+           </div>`
+        : `<div class="car-image-placeholder">
+             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="6" width="22" height="13" rx="2"/><path d="M1 10h22M5 6l2-4h10l2 4"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>
+             <span>No image</span>
+           </div>`;
+
+      const badgeHtml = car.badge
+        ? `<div class="car-badge ${car.badge}">${car.badge.toUpperCase()}</div>` : '';
+
+      const price = Number(car.price).toLocaleString('en-US');
+
+      return `
+        <div class="car-card" style="animation-delay:${idx * 0.06}s">
+          <div class="car-image-wrap">
+            ${imgHtml}
+            ${badgeHtml}
+          </div>
+          <div class="car-specs">
+            <div class="car-make">${car.make} · ${car.year}</div>
+            <div class="car-name">${car.model}</div>
+            <div class="car-price"><span class="currency">$</span>${price}</div>
+            <div class="spec-divider"></div>
+            <div class="spec-list">${specsHtml}</div>
+            ${car.desc ? `<p class="car-desc">${car.desc}</p>` : ''}
+            <div class="car-actions">
+              <button class="btn-primary" onclick="openEnquiry(${realIdx})">Enquire</button>
+              <button class="btn-secondary" onclick="editCar(${realIdx})">Edit</button>
+              <button class="btn-secondary" onclick="deleteCar(${realIdx})" title="Delete">✕</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ── FILTER / SEARCH ───────────────────────────────────────────────────────
+  function filterCars(cat, btn) {
+    activeFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCars();
+  }
+  function searchCars(q) { searchQuery = q; renderCars(); }
+
+  // ── ADMIN DRAWER ──────────────────────────────────────────────────────────
+  let defaultSpecs = [['Engine',''],['Power',''],['Transmission',''],['Drive',''],['Color',''],['Mileage','']];
+
+  function toggleDrawer() {
+    const d = document.getElementById('adminDrawer');
+    const o = document.getElementById('overlay');
+    const isOpen = d.classList.contains('open');
+    if (isOpen) { d.classList.remove('open'); o.classList.remove('show'); }
+    else {
+      document.getElementById('editIndex').value = -1;
+      document.getElementById('drawerTitle').textContent = 'Add a Vehicle';
+      clearForm();
+      buildSpecInputs(defaultSpecs);
+      d.classList.add('open'); o.classList.add('show');
+    }
+  }
+
+  function clearForm() {
+    ['f-make','f-model','f-year','f-price','f-desc','f-img','f-badge'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.getElementById('f-category').value = 'Sedan';
+    document.getElementById('imgPreview').style.display = 'none';
+  }
+
+  function buildSpecInputs(specs) {
+    const container = document.getElementById('specInputs');
+    container.innerHTML = specs.map((s,i) => `
+      <div class="spec-input-row" id="specRow${i}">
+        <input type="text" placeholder="Label (e.g. Engine)" value="${s[0]}" class="spec-key-in"/>
+        <input type="text" placeholder="Value" value="${s[1]}" class="spec-val-in"/>
+      </div>`).join('');
+  }
+
+  function addSpecRow() {
+    const container = document.getElementById('specInputs');
+    const i = container.children.length;
+    const row = document.createElement('div');
+    row.className = 'spec-input-row';
+    row.id = `specRow${i}`;
+    row.innerHTML = `<input type="text" placeholder="Label" class="spec-key-in"/><input type="text" placeholder="Value" class="spec-val-in"/>`;
+    container.appendChild(row);
+  }
+
+  function getSpecs() {
+    const keys = document.querySelectorAll('.spec-key-in');
+    const vals = document.querySelectorAll('.spec-val-in');
+    const specs = [];
+    keys.forEach((k,i) => { if (k.value.trim()) specs.push([k.value.trim(), vals[i].value.trim()]); });
+    return specs;
+  }
+
+  function previewImg(url) {
+    const img = document.getElementById('imgPreview');
+    if (url) { img.src = url; img.style.display = 'block'; }
+    else img.style.display = 'none';
+  }
+
+  function saveCar() {
+    const make = document.getElementById('f-make').value.trim();
+    const model = document.getElementById('f-model').value.trim();
+    if (!make || !model) { alert('Please enter at least Make and Model.'); return; }
+
+    const car = {
+      make, model,
+      year: parseInt(document.getElementById('f-year').value) || new Date().getFullYear(),
+      price: parseFloat(document.getElementById('f-price').value) || 0,
+      category: document.getElementById('f-category').value,
+      badge: document.getElementById('f-badge').value,
+      img: document.getElementById('f-img').value.trim(),
+      specs: getSpecs(),
+      desc: document.getElementById('f-desc').value.trim()
+    };
+
+    const idx = parseInt(document.getElementById('editIndex').value);
+    if (idx >= 0) { cars[idx] = car; }
+    else { cars.push(car); }
+
+    save(); renderCars();
+    document.getElementById('adminDrawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+  }
+
+  function editCar(idx) {
+    const car = cars[idx];
+    document.getElementById('editIndex').value = idx;
+    document.getElementById('drawerTitle').textContent = 'Edit Vehicle';
+    document.getElementById('f-make').value = car.make;
+    document.getElementById('f-model').value = car.model;
+    document.getElementById('f-year').value = car.year;
+    document.getElementById('f-price').value = car.price;
+    document.getElementById('f-category').value = car.category;
+    document.getElementById('f-badge').value = car.badge || '';
+    document.getElementById('f-img').value = car.img || '';
+    document.getElementById('f-desc').value = car.desc || '';
+    previewImg(car.img);
+    buildSpecInputs(car.specs && car.specs.length ? car.specs : defaultSpecs);
+
+    const d = document.getElementById('adminDrawer');
+    const o = document.getElementById('overlay');
+    d.classList.add('open'); o.classList.add('show');
+  }
+
+  function deleteCar(idx) {
+    if (!confirm(`Remove ${cars[idx].make} ${cars[idx].model}?`)) return;
+    cars.splice(idx, 1);
+    save(); renderCars();
+  }
+
+  // ── ENQUIRY MODAL ─────────────────────────────────────────────────────────
+  let enquiryCar = null;
+  function openEnquiry(idx) {
+    enquiryCar = cars[idx];
+    document.getElementById('enquiryTitle').textContent = `Enquire — ${enquiryCar.make} ${enquiryCar.model}`;
+    document.getElementById('enquiryContent').innerHTML = `
+      <div class="form-group"><label>Your Name</label><input id="eq-name" type="text" placeholder="John Smith"/></div>
+      <div class="form-group"><label>Email</label><input id="eq-email" type="email" placeholder="john@example.com"/></div>
+      <div class="form-group"><label>Message</label><textarea id="eq-msg" placeholder="I'm interested in this vehicle…"></textarea></div>
+
+```
+  <div style="display:flex;gap:10px;margin-top:4px">
+    <button class="btn-primary" onclick="sendEnquiry()">Send Enquiry</button>
+    <button class="btn-secondary" onclick="closeEnquiry()">Cancel</button>
+  </div>`;
+document.getElementById('enquiryModal').classList.add('show');
+document.getElementById('overlay').classList.add('show');
+```
+
+}
+function sendEnquiry() {
+document.getElementById(‘enquiryContent’).innerHTML = ` <div class="enquiry-success"> <div style="font-size:2rem;margin-bottom:12px">✓</div> <strong>Enquiry sent!</strong><br> <span style="font-size:0.85rem;color:var(--muted)">We'll be in touch shortly.</span> </div> <div style="text-align:center;margin-top:20px"> <button class="btn-secondary" onclick="closeEnquiry()">Close</button> </div>`;
+}
+function closeEnquiry() {
+document.getElementById(‘enquiryModal’).classList.remove(‘show’);
+document.getElementById(‘overlay’).classList.remove(‘show’);
+}
+
+function closeAll() {
+document.getElementById(‘adminDrawer’).classList.remove(‘open’);
+document.getElementById(‘overlay’).classList.remove(‘show’);
+closeEnquiry();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+renderCars();
+</script>
+
+</body>
+</html>
